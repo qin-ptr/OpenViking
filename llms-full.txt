@@ -21345,6 +21345,8 @@ description: Complete field reference, provider snippets, storage backends, role
 
 OpenViking server loads JSON configuration from `ov.conf` at startup. Run `openviking-server init` for initial setup and `openviking-server doctor` to verify environment and model connectivity.
 
+> **Complete JSON Schema**: [`ov.conf.schema.json`](/schemas/ov.conf.schema.json) (auto-exported from the `OpenVikingConfig` Pydantic model and verified in CI). Diff this file across releases to inspect added, changed, or default-updated fields, or map it in your editor (such as VS Code `json.schemas`) for autocomplete and validation.
+
 ## File Loading, Substitution, and Scope
 
 `openviking-server` resolves `ov.conf` in order: `--config /path/to/ov.conf` → `OPENVIKING_CONFIG_FILE` → `~/.openviking/ov.conf` → `/etc/openviking/ov.conf`.
@@ -21879,6 +21881,8 @@ description: Complete field reference for ovcli.conf, agent memory plugin settin
 
 `ovcli.conf` is the shared client configuration file for the `ov` CLI and Python HTTP SDK. It stores server connection details, authentication identity, command defaults, and upload filters.
 
+> **Complete JSON Schema**: [`ovcli.conf.schema.json`](/schemas/ovcli.conf.schema.json) (auto-exported from `OVCLIConfig` and verified in CI). Map it via your editor's `json.schemas` setting rather than adding an inline `"$schema"` key to `ovcli.conf` (strict config loading rejects unknown top-level keys).
+
 Agent memory plugins built on the shared configuration loader also read the `plugin` section of `ovcli.conf`, repository workspace files, and `OPENVIKING_*` environment variables for recall, capture, and diagnostics. See [Agent Integrations](../../guides/agents/overview.md) for host-specific support.
 
 Use `ov config` to manage CLI profiles and `ov config show` to inspect the active file with secrets masked. Editing or renaming a profile preserves extra top-level keys such as `plugin`; switching profiles preserves the active file's `plugin` section whenever the incoming profile omits it. See [CLI Configuration and Profiles](../cli/cli-config.md) for profile management and environment-variable precedence.
@@ -22185,6 +22189,8 @@ description: Look up every OpenViking Gateway configuration field, environment v
 # OpenViking Gateway Configuration
 
 This reference covers every field in embedded (`ov.conf` `gateway` section) and standalone (`gateway.conf`) OpenViking Gateway deployments, environment-variable overrides, context profile fields, and upstream settings. For conceptual workflows and Studio instructions, see [Gateway Overview](../../guides/gateway/overview.md), [Studio Management](../../guides/gateway/studio-management.md), and [Gateway Operations](../../guides/gateway/operations.md).
+
+> **Complete JSON Schema**: [`gateway.conf.schema.json`](/schemas/gateway.conf.schema.json) for standalone deployments (or the `gateway` section in [`ov.conf.schema.json`](/schemas/ov.conf.schema.json) for embedded mode), auto-exported from Pydantic models and verified in CI. Map it via editor `json.schemas` settings rather than adding an inline `"$schema"` key to `gateway.conf`.
 
 ## Where the Settings Live {#configuration-reference}
 
