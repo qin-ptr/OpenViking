@@ -8,11 +8,11 @@ Snapshots capture immutable versions of a selected file tree. Multi-version mana
 
 Snapshots version files only. They do **not** save uncommitted edits, excluded files, ACLs, or historical vector indexes (`restore` rebuilds vectors asynchronously when needed). Unlike `session commit` (which archives conversations and extracts memories), `snapshot commit` explicitly checkpoints file trees.
 
-For full HTTP, SDK, and CLI parameter schemas, see [Snapshots, OVPack, and Assets API](../../reference/api/snapshots.md).
+For full HTTP, SDK, and CLI parameter schemas, see [Snapshots, OVPack, and Assets API](../reference/api/snapshots.md).
 
 ## Quick Walkthrough: Commit, Diff, Preview, and Restore
 
-Use an isolated directory to verify the full **commit → modify → diff → dry-run → restore → reindex** loop (connect first via [CLI and Studio](../../getting-started/cli-and-studio.md)):
+Use an isolated directory to verify the full **commit → modify → diff → dry-run → restore → reindex** loop (connect first via [CLI and Studio](../getting-started/cli-and-studio.md)):
 
 ```bash
 # 1. Write v1 and commit
@@ -89,7 +89,7 @@ A partial commit inherits the branch's previous snapshot outside the requested s
 For non-ROOT explicit-path commits, locking follows the runtime PathLock provider:
 - **Existing file / directory**: acquires an `Exact` or `Tree` lock.
 - **Missing path**: Filesystem PathLock skips locking (to avoid creating directories for lock files), while logical-path providers (Redis, SQLite, PostgreSQL, memory) acquire a `Tree` lock without creating business directories.
-- Snapshots are not a globally atomic view of arbitrary concurrent I/O — finish writes in the target scope before committing. See [Reliability and Transactions](../../concepts/reliability.md) and [Server Configuration](../../reference/config/server.md).
+- Snapshots are not a globally atomic view of arbitrary concurrent I/O — finish writes in the target scope before committing. See [Reliability and Transactions](../concepts/reliability.md) and [Server Configuration](../reference/config/server.md).
 
 ### Forward-commit restore
 
@@ -123,7 +123,7 @@ In Python, use `client.snapshot.set_gitignore(content=...)`, `get_gitignore()`, 
 
 ### Local vs S3 object storage
 
-- **Local backend**: When `git.local.base_dir` is empty, objects and refs are stored under `{storage.workspace}/.ovgit/{account_id}/`. `.ovgit` is internal and hidden from `viking://`. For physical backups, pause writes and copy the workspace and `.ovgit` together ([OVPack](./ovpack.md) exports current files, not snapshot history).
+- **Local backend**: When `git.local.base_dir` is empty, objects and refs are stored under `{storage.workspace}/.ovgit/{account_id}/`. `.ovgit` is internal and hidden from `viking://`. For physical backups, pause writes and copy the workspace and `.ovgit` together ([OVPack](ovpack.md) exports current files, not snapshot history).
 - **S3 backend**: Stores objects under `{prefix}/{account}/...` (default `prefix: ".ovgit"`, `cas_mode: "native"` using S3 `If-Match`). `bucket`, `region`, `endpoint`, `access_key`, and `secret_key` inherit `storage.agfs.s3.*` when omitted (`bucket` and `region` are required). Use `use_path_style: true` for MinIO and `false` for virtual-host endpoints like Volcengine TOS.
 
 Ready-to-use templates: [ov.conf.git-local.example](https://github.com/volcengine/OpenViking/blob/main/examples/snapshot/ov.conf.git-local.example) and [ov.conf.git-s3-tos.example](https://github.com/volcengine/OpenViking/blob/main/examples/snapshot/ov.conf.git-s3-tos.example).
@@ -173,8 +173,8 @@ Multi-instance notes:
 
 ## Related Documentation
 
-- [Snapshots, OVPack, and Assets API](../../reference/api/snapshots.md) — full HTTP, SDK, and CLI reference
-- [Server Configuration](../../reference/config/server.md) — `git`, PathLock, and storage backend fields
-- [OVPack Import and Export](./ovpack.md) — portable export/import of current context content
-- [Storage and Cache](../../operate/storage/storage-and-cache.md) — multi-write storage and S3 configuration
-- [Reliability and Transactions](../../concepts/reliability.md) — PathLock protocol and concurrency model
+- [Snapshots, OVPack, and Assets API](../reference/api/snapshots.md) — full HTTP, SDK, and CLI reference
+- [Server Configuration](../reference/config/server.md) — `git`, PathLock, and storage backend fields
+- [OVPack Import and Export](ovpack.md) — portable export/import of current context content
+- [Storage and Cache](../operate/storage/storage-and-cache.md) — multi-write storage and S3 configuration
+- [Reliability and Transactions](../concepts/reliability.md) — PathLock protocol and concurrency model

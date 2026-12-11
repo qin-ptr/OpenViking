@@ -6,7 +6,7 @@ description: Install, verify, and troubleshoot the shared OpenViking plugin acro
 
 All 12 coding agents below run the same shared OpenViking plugin flow: automatic session-start context (user profile, memory index, and skill catalog), per-prompt recall, per-turn capture, server-managed commits, offline retry queue, a `viking://` URI guard, the server's MCP tools, and 5 skills (`openviking-memory`, `openviking-skills`, `ov-experience-memory`, `openviking-rule-search`, `ov-memory-doctor`).
 
-Source: [`examples/agent-hook-plugin`](https://github.com/volcengine/OpenViking/tree/main/examples/agent-hook-plugin) (plus dedicated in-process bundles for [OpenCode](https://github.com/volcengine/OpenViking/tree/main/examples/opencode-plugin) and [DSH](https://github.com/volcengine/OpenViking/tree/main/examples/dsh-memory-plugin)). For full shared behavior and event tables, see [Plugin Architecture & Development](./plugin-development.md#capability-baseline).
+Source: [`examples/agent-hook-plugin`](https://github.com/volcengine/OpenViking/tree/main/examples/agent-hook-plugin) (plus dedicated in-process bundles for [OpenCode](https://github.com/volcengine/OpenViking/tree/main/examples/opencode-plugin) and [DSH](https://github.com/volcengine/OpenViking/tree/main/examples/dsh-memory-plugin)). For full shared behavior and event tables, see [Plugin Architecture & Development](plugin-development.md#capability-baseline).
 
 | Host | Prefix | Config Key | Debug Log (`OPENVIKING_DEBUG=1`) |
 |---|---|---|---|
@@ -72,20 +72,20 @@ When prompted by the installer:
 
 - **OpenViking Managed Service**:
   - **Volcengine**: enter your service API key (the installer fills in the URL).
-  - **BytePlus**: enter your API key; see [Cloud Providers](../../operate/deployment/cloud-providers.md) (older installers use **Custom URL**).
+  - **BytePlus**: enter your API key; see [Cloud Providers](../operate/deployment/cloud-providers.md) (older installers use **Custom URL**).
 - **Self-hosted / local**: connects to `http://127.0.0.1:1933`.
 - **Custom URL** (or **Custom URL / keep current**): enter your remote self-hosted server URL and API key.
 
-Hooks and the MCP proxy both read `~/.openviking/ovcli.conf`. `OPENVIKING_URL` and `OPENVIKING_API_KEY` override the file unless `OPENVIKING_CREDENTIAL_SOURCE=cli` is set. Per-host behavior settings live under `plugin.<host>` in `ovcli.conf` (see [Client Configuration](../../reference/config/client.md)).
+Hooks and the MCP proxy both read `~/.openviking/ovcli.conf`. `OPENVIKING_URL` and `OPENVIKING_API_KEY` override the file unless `OPENVIKING_CREDENTIAL_SOURCE=cli` is set. Per-host behavior settings live under `plugin.<host>` in `ovcli.conf` (see [Client Configuration](../reference/config/client.md)).
 
 ### Workspace Peer
 
-Memories are filed under a peer derived from the repository you work in (see [Client Configuration](../../reference/config/client.md)). To give a directory that is not a repository its own memory, create `.openviking/config.json` in it containing `{"version": 1, "peer": {"id": "my-project"}}`.
+Memories are filed under a peer derived from the repository you work in (see [Client Configuration](../reference/config/client.md)). To give a directory that is not a repository its own memory, create `.openviking/config.json` in it containing `{"version": 1, "peer": {"id": "my-project"}}`.
 
 ## Onboarding, Verification, and Maintenance
 
 1. **Restart** your agent or IDE completely after installation, then start a new session.
-2. **Run onboarding**: ask the agent to follow `https://docs.openviking.ai/agents/en/onboarding.md`. It verifies connectivity and walks through first use (see [Agent Onboarding](../../getting-started/agent-onboarding.md)).
+2. **Run onboarding**: ask the agent to follow `https://docs.openviking.ai/agents/en/onboarding.md`. It verifies connectivity and walks through first use (see [Agent Onboarding](../getting-started/agent-onboarding.md)).
 3. **Verify**: confirm the `openviking` MCP server is connected, run the `ov-memory-doctor` skill (or the host's `ov-memory-doctor.mjs`), tell the agent a preference, end the session, and ask about it in a new session once extraction finishes.
 4. **Upgrade**: re-run the install command (Claude Code 2.1.224+ and Codex also support marketplace updates).
 5. **Uninstall**: removes OpenViking-managed hooks, MCP entries, skills, and runtime files without touching other settings or stored server data:
@@ -108,7 +108,7 @@ curl -fsSL https://openviking.ai/install | bash -s -- --uninstall --yes --harnes
 
 | Symptom | Cause & Fix |
 |---|---|
-| MCP connects to `127.0.0.1` or returns 401/403 | Check `url` and active User/Admin `api_key` in `~/.openviking/ovcli.conf`, then restart the client. See [Authentication](../../operate/security/authentication.md). |
+| MCP connects to `127.0.0.1` or returns 401/403 | Check `url` and active User/Admin `api_key` in `~/.openviking/ovcli.conf`, then restart the client. See [Authentication](../operate/security/authentication.md). |
 | Hooks and MCP target different servers | Stale `OPENVIKING_*` env vars override `ovcli.conf`. Unset them or set `OPENVIKING_CREDENTIAL_SOURCE=cli`. |
 | Last turns of a session are not extracted | On hosts without a working `SessionEnd` hook, enable `memory.session_auto_commit.enabled` on the server (enabled by default on Volcengine Managed Service). |
 | Need detailed hook traces | Launch the agent with `OPENVIKING_DEBUG=1` and inspect the host's log file from the summary table above. |

@@ -171,7 +171,7 @@ Disable any native OpenViking plugin/extension for OpenCode, pi, or DSH if you w
 
 ### OpenClaw and Hermes {#openclaw-and-hermes}
 
-Disable the native [OpenClaw or Hermes plugin](../agents/frameworks.md) first, then add the gateway as a model provider (`…/gateway/v1` for Chat Completions, `…/gateway` for Anthropic Messages):
+Disable the native [OpenClaw or Hermes plugin](../frameworks.md) first, then add the gateway as a model provider (`…/gateway/v1` for Chat Completions, `…/gateway` for Anthropic Messages):
 
 ```json5
 // OpenClaw
@@ -250,7 +250,7 @@ The tool list comes directly from your OpenViking server's MCP tools (prefixed `
 - **Write & import**: `remember`, `write`, `edit`, `add_resource`, `add_skill`
 - **Delete & ACL**: `forget`, `set_acl` (plus `download`, which returns a one-time `curl` command requiring a client shell tool)
 
-> **Warning**: Selected tools execute **without client permission prompts**, including write/delete tools (`forget`, `set_acl`). New profiles select every tool by default (~3,500 input tokens for the full set). Uncheck unnecessary or destructive tools in **Profiles → OpenViking tools** (especially `forget` and `set_acl` for chat apps). If you need per-call user approval, use an [agent plugin](../agents/overview.md) or [MCP](../agents/mcp.md).
+> **Warning**: Selected tools execute **without client permission prompts**, including write/delete tools (`forget`, `set_acl`). New profiles select every tool by default (~3,500 input tokens for the full set). Uncheck unnecessary or destructive tools in **Profiles → OpenViking tools** (especially `forget` and `set_acl` for chat apps). If you need per-call user approval, use an [agent plugin](../overview.md) or [MCP](../mcp.md).
 
 Note for `root` in Studio: OpenViking does not accept root keys for tool discovery; issue at least one gateway key in the account (or sign in as a user/account admin) so Studio can load the tool list.
 

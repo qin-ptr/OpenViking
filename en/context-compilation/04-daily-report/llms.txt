@@ -14,11 +14,11 @@ description: Compile OpenViking resources and sessions into LLM Wikis, knowledge
 | **Knowledge Distillation** | `<topic>/<conclusion>.md` pages (no `index.md` by default) | Cross-source findings, trends, and structural comparisons |
 | **Memory Consolidation** (`memory`) | In-place dedup, merge, split, and compaction under `memories/` | Cleaning accumulated duplicate or split memories |
 
-For the full HTTP contract, scheduling options, and task schema, see [Agents and Bot API](../../reference/api/agents-and-bot.md) and [System and Ops API](../../reference/api/system-and-ops.md).
+For the full HTTP contract, scheduling options, and task schema, see [Agents and Bot API](../reference/api/agents-and-bot.md) and [System and Ops API](../reference/api/system-and-ops.md).
 
 ## Prerequisites
 
-- **Skill-based compile**: An OpenViking server with a configured Compile Runtime (locally, install `openviking[bot]` and start with `--with-bot`; see [Quickstart](../../getting-started/quickstart.md) and [VikingBot](../vikingbot.md)).
+- **Skill-based compile**: An OpenViking server with a configured Compile Runtime (locally, install `openviking[bot]` and start with `--with-bot`; see [Quickstart](../getting-started/quickstart.md) and [VikingBot](../agents/vikingbot.md)).
 - **Memory consolidation**: Runs in-process inside the OpenViking server; VikingBot is not required.
 - **CLI & repository**: `ov` CLI connected to your service (`~/.openviking/ovcli.conf` or `OPENVIKING_CLI_CONFIG_FILE`). Paths starting with `examples/...` or `openviking/...` assume you run commands from the [OpenViking repository](https://github.com/volcengine/OpenViking) root. Visualization scripts require Python 3 (and the `openviking` package for `wiki_graph.py`).
 
@@ -49,7 +49,7 @@ Key operational behavior:
 - **Incremental baseline**: The first run is full; subsequent successful runs advance a shared manual/scheduled baseline. Recurring schedules are configured via `/api/v1/compile/create` `args`.
 - **Naming rules**: `compile_name` is required, case-sensitive, unique per user within an account, cannot start with `-`, and allows Han characters, ASCII letters, digits, `_`, or `-` (max 64 chars if ASCII-only; max 32 chars if containing Han characters). Creation converts spaces in `compile_name` to underscores (`_`), returns the normalized name, and prepares and tags the output directory without executing Compile. The legacy one-off `ov compile --from ... --to ... --skill ...` form is deprecated and always runs a full compile.
 - **Image source limits**: Compile sends images up to 2,048 px on the long edge and 3.75 MiB inline (larger static images are resized/compressed while citations keep the original URI). Downloads fail precheck above 20 MiB, and images above 24 million pixels are rejected before decoding.
-- **Studio and retries**: Web Studio exposes `/compile`, `/compile/new`, and `/compile/tasks/<task_id>`. List cursors are signed with a process-local key (invalidated on restart and not portable across replicas). For HTTP retries, reuse the same `Idempotency-Key` with identical parameters (changed params return `409`; completed/cancelled records expire after 24 hours, failed records after 7 days). To change the Compile storage backend, see [Server Configuration](../../reference/config/server.md).
+- **Studio and retries**: Web Studio exposes `/compile`, `/compile/new`, and `/compile/tasks/<task_id>`. List cursors are signed with a process-local key (invalidated on restart and not portable across replicas). For HTTP retries, reuse the same `Idempotency-Key` with identical parameters (changed params return `409`; completed/cancelled records expire after 24 hours, failed records after 7 days). To change the Compile storage backend, see [Server Configuration](../reference/config/server.md).
 
 ### Running Skills that execute scripts on VikingBot
 
@@ -89,7 +89,7 @@ Skills such as `llm-wiki` invoke helper scripts (e.g. `scripts/write_wiki.py`). 
 
 Organizes scattered documents into interlinked Markdown pages led by `index.md`. Default page types are `entity` and `concept`; the Skill also supports `method`, `comparison`, `analysis`, and `summary` (only when explicitly requested).
 
-- Skill source: [llm-wiki](https://github.com/volcengine/OpenViking/tree/main/openviking/system_assets/compile/example-skills/llm-wiki) (or download standalone [Wiki Skill v1](/quickstart/llm-wiki-v1.zip) to test with the Lighthouse corpus from [Resources](./resources.md) and compare with the [sample Wiki page](/quickstart/wiki-output-en-v1.txt)).
+- Skill source: [llm-wiki](https://github.com/volcengine/OpenViking/tree/main/openviking/system_assets/compile/example-skills/llm-wiki) (or download standalone [Wiki Skill v1](/quickstart/llm-wiki-v1.zip) to test with the Lighthouse corpus from [Resources](resources.md) and compare with the [sample Wiki page](/quickstart/wiki-output-en-v1.txt)).
 - Requires `python3` and `ov write` in the script execution environment for `scripts/write_wiki.py`.
 
 ```bash
@@ -241,8 +241,8 @@ Key behavior and safety guarantees:
 
 ## Related Documentation
 
-- [Agents and Bot API](../../reference/api/agents-and-bot.md) — Compile create/run/schedule HTTP contract
-- [Skills and Agent Evolution](./skills.md) — authoring and installing custom compile Skills
-- [VikingBot](../vikingbot.md) — built-in Compile Runtime setup
-- [Server Configuration](../../reference/config/server.md) — Compile store and sandbox settings
-- [Resources and Data Organization](./resources.md) — preparing source directories and `wiki/` output paths
+- [Agents and Bot API](../reference/api/agents-and-bot.md) — Compile create/run/schedule HTTP contract
+- [Skills and Agent Evolution](skills.md) — authoring and installing custom compile Skills
+- [VikingBot](../agents/vikingbot.md) — built-in Compile Runtime setup
+- [Server Configuration](../reference/config/server.md) — Compile store and sandbox settings
+- [Resources and Data Organization](resources.md) — preparing source directories and `wiki/` output paths

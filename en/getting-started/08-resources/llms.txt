@@ -11,13 +11,13 @@ OpenViking stores documents, websites, code repositories, datasets, and compiled
 3. Keeping changing remote sources up to date with Watch.
 4. Declaring reproducible multi-repository sets with OpenViking Assets.
 
-For supported formats, full HTTP/SDK parameters, Watch endpoints, and Assets resolver schemas, see [Resources and Content API](../../reference/api/resources.md) and [Snapshots, OVPack, and Assets API](../../reference/api/ovpack.md).
+For supported formats, full HTTP/SDK parameters, Watch endpoints, and Assets resolver schemas, see [Resources and Content API](../reference/api/resources.md) and [Snapshots, OVPack, and Assets API](../reference/api/ovpack.md).
 
 ## Prerequisites
 
-- **OpenViking service and CLI**: Connect via the [Quickstart](../../getting-started/quickstart.md). Your account needs write and read permissions on the target directory.
+- **OpenViking service and CLI**: Connect via the [Quickstart](../getting-started/quickstart.md). Your account needs write and read permissions on the target directory.
 - **Model configuration**: Resource ingestion, semantic indexing, and answer generation call your configured embedding and VLM models.
-- **Optional agent (`ov chat`)**: To run the answer-verification step with VikingBot, enable it in [VikingBot](../vikingbot.md) against the same OpenViking service.
+- **Optional agent (`ov chat`)**: To run the answer-verification step with VikingBot, enable it in [VikingBot](../agents/vikingbot.md) against the same OpenViking service.
 
 ## Import and Verify Resources
 
@@ -43,7 +43,7 @@ viking://resources/onboarding-en-v1/
 └── limits/limits.md
 ```
 
-If `--wait` times out, check progress with `ov task status <task_id>` (see [System and Ops API](../../reference/api/system-and-ops.md)). Do not treat empty search results as an import failure until the task reaches `completed`.
+If `--wait` times out, check progress with `ov task status <task_id>` (see [System and Ops API](../reference/api/system-and-ops.md)). Do not treat empty search results as an import failure until the task reaches `completed`.
 
 ### 2. Search, read originals, and verify answers
 
@@ -112,9 +112,9 @@ Create only the categories you need — directly under a Resource root or inside
 | `inbox/` | Unclassified resources for the current identity | Recommended only under `viking://~/resources/` |
 | `projects/<project>/` | Project collaboration container | Optional; reuse the categories above underneath it |
 
-- **Entity collections**: Name domain collections naturally (`items/`, `people/`, `companies/`). On commercial VikingDB, declare an entity directory with `as_item=true` to retrieve one entity as a unit via [Retrieval API](../../reference/api/retrieval.md).
-- **Time-series material**: Layer daily reports or archives by date inside a category rather than creating one category per date. Server-side path variables work directly in URIs — for example `viking://resources/docs/{calendar:ym}/` resolves to `docs/2026/05/` (common variables: `{calendar:today}`, `{calendar:ym}`, `{calendar:yq}`, `{calendar:yw}`). See [Viking URI](../../concepts/viking-uri.md).
-- **Format support**: A directory name does not imply parser support; verify [supported resource formats](../../reference/api/resources.md) before importing.
+- **Entity collections**: Name domain collections naturally (`items/`, `people/`, `companies/`). On commercial VikingDB, declare an entity directory with `as_item=true` to retrieve one entity as a unit via [Retrieval API](../reference/api/retrieval.md).
+- **Time-series material**: Layer daily reports or archives by date inside a category rather than creating one category per date. Server-side path variables work directly in URIs — for example `viking://resources/docs/{calendar:ym}/` resolves to `docs/2026/05/` (common variables: `{calendar:today}`, `{calendar:ym}`, `{calendar:yq}`, `{calendar:yw}`). See [Viking URI](../concepts/viking-uri.md).
+- **Format support**: A directory name does not imply parser support; verify [supported resource formats](../reference/api/resources.md) before importing.
 
 ### Agent filing rules
 
@@ -136,7 +136,7 @@ ov add-resource https://github.com/volcengine/OpenViking \
   --watch-interval 60
 ```
 
-Manage active watches (list, pause, resume, trigger, delete) via the Watch endpoints in [Resources and Content API](../../reference/api/resources.md).
+Manage active watches (list, pause, resume, trigger, delete) via the Watch endpoints in [Resources and Content API](../reference/api/resources.md).
 
 ## Declarative Multi-Repo Sync with OpenViking Assets
 
@@ -148,7 +148,7 @@ Manage active watches (list, pause, resume, trigger, delete) via the Watch endpo
 | --- | --- |
 | `ov add-resource <source>` | Imperative add or update of a single resource |
 | OpenViking Assets | Declarative resource set for review, sharing, and repeatable sync |
-| [OVPack](./ovpack.md) | Portable export/import snapshot of already-ingested content and optional vectors |
+| [OVPack](ovpack.md) | Portable export/import snapshot of already-ingested content and optional vectors |
 
 Assets consists of three objects:
 
@@ -242,8 +242,8 @@ See [`examples/openviking-assets`](https://github.com/volcengine/OpenViking/tree
 
 ## Related Documentation
 
-- [Resources and Content API](../../reference/api/resources.md) — supported formats, `add_resource`, Watch endpoints
-- [Snapshots, OVPack, and Assets API](../../reference/api/ovpack.md) — `/api/v1/openviking-assets/resolve` contract
-- [Retrieval and Recall Tuning](./retrieval.md) — `find` vs `search`, evaluation, and tuning
-- [Context Compilation](./context-compilation.md) — turn imported resources into wikis, graphs, or daily reports
-- [OVPack Import and Export](./ovpack.md) — move existing context snapshots across environments
+- [Resources and Content API](../reference/api/resources.md) — supported formats, `add_resource`, Watch endpoints
+- [Snapshots, OVPack, and Assets API](../reference/api/ovpack.md) — `/api/v1/openviking-assets/resolve` contract
+- [Retrieval and Recall Tuning](retrieval.md) — `find` vs `search`, evaluation, and tuning
+- [Context Compilation](context-compilation.md) — turn imported resources into wikis, graphs, or daily reports
+- [OVPack Import and Export](ovpack.md) — move existing context snapshots across environments

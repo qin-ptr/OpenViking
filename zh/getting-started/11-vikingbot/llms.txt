@@ -24,7 +24,7 @@ Core capabilities:
 - **Proactive tasks**: **Cron** (one-shot, interval, or cron expression) and **Heartbeat** (periodic reads of `HEARTBEAT.md`).
 - **OpenViking context loop**: Recalls Resources, Peer Profile (`actor_peer_id`), `events`/`entities`/`preferences`, and reusable Experience, then synchronizes local session history into OpenViking Sessions for extraction. Note: `actor_peer_id` scopes a user's peer collection, while true multi-user isolation requires distinct OpenViking user identities.
 
-> **Gateway distinction**: **VikingBot Gateway** hosts Bot chat endpoints and chat channels; [OpenViking Gateway](./gateway/overview.md) provides a context-aware model proxy for OpenAI/Anthropic-compatible clients.
+> **Gateway distinction**: **VikingBot Gateway** hosts Bot chat endpoints and chat channels; [OpenViking Gateway](gateway/overview.md) provides a context-aware model proxy for OpenAI/Anthropic-compatible clients.
 
 ## Installation and Shared Config
 
@@ -86,7 +86,7 @@ ov chat --session bot-review-v1 -m "Fictional task list: source import is comple
 ov chat --session bot-review-v1 -m "Using that list, suggest what to complete first and explain why in one sentence."
 ```
 
-The second turn should reuse the pending items without repeating the list. To reuse preferences across *different* sessions, see [Memory and Sessions](./features/memory-and-sessions.md) (memory extraction runs asynchronously after commit).
+The second turn should reuse the pending items without repeating the list. To reuse preferences across *different* sessions, see [Memory and Sessions](../guides/memory-and-sessions.md) (memory extraction runs asynchronously after commit).
 
 ### Mode B: Debug Locally with `vikingbot chat`
 
@@ -195,6 +195,6 @@ Operational notes:
 ## Related Documentation
 
 - [Agents and Bot API](../reference/api/agents-and-bot.md) — `/bot/v1` HTTP & SSE reference
-- [Resources](./features/resources.md), [Memory and Sessions](./features/memory-and-sessions.md), [Skills](./features/skills.md), and [Context Compilation](./features/context-compilation.md) — using VikingBot with OpenViking context
+- [Resources](../guides/resources.md), [Memory and Sessions](../guides/memory-and-sessions.md), [Skills](../guides/skills.md), and [Context Compilation](../guides/context-compilation.md) — using VikingBot with OpenViking context
 - [Server Configuration](../reference/config/server.md) — `bot` and `vlm` config fields
 - [Full VikingBot Documentation](https://github.com/volcengine/OpenViking/blob/main/bot/README.md) — detailed architecture, channels, and tools

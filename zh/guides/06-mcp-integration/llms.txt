@@ -4,20 +4,20 @@ description: Connect Streamable HTTP or OAuth 2.1 MCP clients to OpenViking's /m
 
 # MCP Integration
 
-OpenViking Server includes a built-in [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) Streamable HTTP endpoint at `http://<server>:1933/mcp`, sharing the same process and port as the REST API. Clients that only support stdio can use the proxy in the [Agent Plugins 1.0 package](./plugin-development.md#agent-plugins).
+OpenViking Server includes a built-in [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) Streamable HTTP endpoint at `http://<server>:1933/mcp`, sharing the same process and port as the REST API. Clients that only support stdio can use the proxy in the [Agent Plugins 1.0 package](plugin-development.md#agent-plugins).
 
 The endpoint supports MCP `2026-07-28` and the legacy `2024-11-05`, `2025-03-26`, `2025-06-18`, and `2025-11-25` revisions through Python SDK v2. Legacy clients keep using the initialization handshake; `2026-07-28` requests are stateless and do not require it.
 
-> **Connecting an external MCP server into OpenViking?** See [Live Context](../features/live-context.md) for `ov mcps`, the Tool Catalog, and Context as Code.
+> **Connecting an external MCP server into OpenViking?** See [Live Context](../guides/live-context.md) for `ov mcps`, the Tool Catalog, and Context as Code.
 
 ## Prerequisites and Authentication
 
-You need a running OpenViking server (see [Quickstart](../../getting-started/quickstart.md)). In API Key mode, authenticate with a **User** or **Admin** key (root keys are reserved for administration) using either header:
+You need a running OpenViking server (see [Quickstart](../getting-started/quickstart.md)). In API Key mode, authenticate with a **User** or **Admin** key (root keys are reserved for administration) using either header:
 
 - `Authorization: Bearer <your-key>`
 - `X-Api-Key: <your-key>`
 
-Only `dev` mode disables authentication; binding to `localhost` alone does not. Remote connectors such as Claude.ai, Claude Desktop, and ChatGPT can use OpenViking's native OAuth 2.1 flow. See [Authentication](../../operate/security/authentication.md).
+Only `dev` mode disables authentication; binding to `localhost` alone does not. Remote connectors such as Claude.ai, Claude Desktop, and ChatGPT can use OpenViking's native OAuth 2.1 flow. See [Authentication](../operate/security/authentication.md).
 
 ### Forwarding Peer to Upstream MCP Servers
 
@@ -68,7 +68,7 @@ Or in `.mcp.json`:
 }
 ```
 
-> For automatic pre-prompt recall and turn capture without manual tool calls, use the [Claude Code plugin](./coding-agents.md#claude-code) instead. For Codex, use the [Codex plugin](./coding-agents.md#codex) so its stdio proxy stays aligned with lifecycle hooks.
+> For automatic pre-prompt recall and turn capture without manual tool calls, use the [Claude Code plugin](coding-agents.md#claude-code) instead. For Codex, use the [Codex plugin](coding-agents.md#codex) so its stdio proxy stays aligned with lifecycle hooks.
 
 ### OpenCode
 
@@ -94,11 +94,11 @@ Add to `~/.config/opencode/opencode.json`:
 
 OpenViking ships native OAuth 2.1 (DCR + PKCE + opaque `ovat_` / `ovrt_` / `ovac_` tokens backed by SQLite, with a Studio consent screen and optional 6-character cross-device code). Enable `oauth.enabled` on the server, expose it over HTTPS, point the client at `https://your-server.com/mcp`, and sign in with an existing User/Admin key in the browser. For ChatGPT, create a custom App in developer mode.
 
-See [OAuth 2.1](../../operate/security/oauth.md) and [Encryption & Public Access](../../operate/security/encryption-and-proxy.md) for HTTPS reverse-proxy templates and the full flow.
+See [OAuth 2.1](../operate/security/oauth.md) and [Encryption & Public Access](../operate/security/encryption-and-proxy.md) for HTTPS reverse-proxy templates and the full flow.
 
 ## Instructions for the Model (Direct MCP Without a Plugin)
 
-Direct MCP connections do not recall or save automatically. Only add the snippet below to your client's system prompt, custom instructions, or rules file (`AGENTS.md`, `CLAUDE.md`, Cursor rules) when **no OpenViking plugin is installed** (otherwise the model saves twice). Requires OpenViking server >= 0.4.16 for `search(mode="context")` and `viking://~`. Clients using the [Agent Plugins 1.0 package](./plugin-development.md#agent-plugins) already get these rules from its `openviking-memory` skill.
+Direct MCP connections do not recall or save automatically. Only add the snippet below to your client's system prompt, custom instructions, or rules file (`AGENTS.md`, `CLAUDE.md`, Cursor rules) when **no OpenViking plugin is installed** (otherwise the model saves twice). Requires OpenViking server >= 0.4.16 for `search(mode="context")` and `viking://~`. Clients using the [Agent Plugins 1.0 package](plugin-development.md#agent-plugins) already get these rules from its `openviking-memory` skill.
 
 ```markdown
 ## OpenViking
@@ -120,7 +120,7 @@ Save — you are the only thing that saves
 
 ## Available MCP Tools {#available-mcp-tools}
 
-The connected server's `tools/list` response is authoritative. On commercial VikingDB, pass `search_as_item=true` in list mode to `find` or `search` for item roots (see [Retrieval API](../../reference/api/retrieval.md)); `add_resource` accepts `as_item` and `item_attrs`.
+The connected server's `tools/list` response is authoritative. On commercial VikingDB, pass `search_as_item=true` in list mode to `find` or `search` for item roots (see [Retrieval API](../reference/api/retrieval.md)); `add_resource` accepts `as_item` and `item_attrs`.
 
 <div v-pre>
 
@@ -158,7 +158,7 @@ The connected server's `tools/list` response is authoritative. On commercial Vik
 </div>
 
 **URI & ingestion notes:**
-- Use the home alias `viking://~` (expands to `viking://user/<current-user>`). Legacy uid-less paths like `viking://user/memories/...` are rejected; see [Viking URI](../../concepts/viking-uri.md).
+- Use the home alias `viking://~` (expands to `viking://user/<current-user>`). Legacy uid-less paths like `viking://user/memories/...` are rejected; see [Viking URI](../concepts/viking-uri.md).
 - `processing_mode="vectors_only"` skips VLM semantic generation (`.abstract.md` / `.overview.md`) and only vectorizes current files.
 - Feishu/Lark imports without `args.feishu_access_token` keep the app/tenant-token behavior and support watches. One-time user-token imports pass only `args.feishu_access_token`; user-token watches must also pass `args.feishu_refresh_token` and use server-side application credentials (the configured app must match the issuer of the user token).
 
@@ -222,5 +222,5 @@ services:
 | Symptom | Cause & Fix |
 |---|---|
 | Connection refused | Confirm `openviking-server` is running and reachable: `curl http://localhost:1933/health` (expect `{"status": "ok"}`). |
-| 401 / 403 authentication errors | Supply a valid User or Admin key for the target account (`root` keys cannot access `/mcp` data endpoints). See [Authentication](../../operate/security/authentication.md). |
-| Local upload or download URL points to `0.0.0.0` or internal host | Set `OPENVIKING_PUBLIC_BASE_URL` (or `server.public_base_url` in [Server Configuration](../../reference/config/server.md)) and forward `/api/v1/*` at your proxy. |
+| 401 / 403 authentication errors | Supply a valid User or Admin key for the target account (`root` keys cannot access `/mcp` data endpoints). See [Authentication](../operate/security/authentication.md). |
+| Local upload or download URL points to `0.0.0.0` or internal host | Set `OPENVIKING_PUBLIC_BASE_URL` (or `server.public_base_url` in [Server Configuration](../reference/config/server.md)) and forward `/api/v1/*` at your proxy. |

@@ -113,7 +113,7 @@ Saved messages become long-term memories only after the session is **committed**
 
 ## Gateway or agent plugin? {#gateway-or-plugin}
 
-OpenViking also provides native [agent plugins](../agents/overview.md) (Claude Code, Codex, Cursor, TRAE, OpenCode, pi, DSH, OpenClaw, Hermes). Both share the same OpenViking memory store:
+OpenViking also provides native [agent plugins](../overview.md) (Claude Code, Codex, Cursor, TRAE, OpenCode, pi, DSH, OpenClaw, Hermes). Both share the same OpenViking memory store:
 
 | Aspect | OpenViking Gateway | Agent plugin |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ When a request shows signs of an OpenViking plugin, the gateway steps aside for 
 
 The decision lasts for that conversation (start a new conversation without the plugin to use gateway context again), and Studio's request log marks it **OpenViking plugin in use**. OpenViking MCP tools alone do not trigger this bypass: the gateway keeps recalling and saving, and withholds only its own duplicate tools (**Not offered: The client already has OpenViking tools**).
 
-The [magpie plugin](../agents/plugin-development.md) follows the same distinction between native plugins and MCP-only clients: a native plugin's context block or configured `nativeAgents` list stops magpie recall and capture for the whole session (tool names alone do not). Magpie does not expose request headers to plugins (so it cannot use `X-OpenViking-Plugin`) and ignores its own injected blocks and tags quoted as code. Because magpie's tool list is fixed at load time, disable magpie's duplicate tools in **Magpie Library** for any agent that also has an OpenViking plugin or MCP connection (recall and capture still work for MCP-only clients).
+The [magpie plugin](../plugin-development.md) follows the same distinction between native plugins and MCP-only clients: a native plugin's context block or configured `nativeAgents` list stops magpie recall and capture for the whole session (tool names alone do not). Magpie does not expose request headers to plugins (so it cannot use `X-OpenViking-Plugin`) and ignores its own injected blocks and tags quoted as code. Because magpie's tool list is fixed at load time, disable magpie's duplicate tools in **Magpie Library** for any agent that also has an OpenViking plugin or MCP connection (recall and capture still work for MCP-only clients).
 
 Both the gateway and magpie have a detection gap before a native plugin emits its first context block (for example, when a new user's profile and recall are empty), so both integrations can capture those initial turns. Sending `X-OpenViking-Plugin` to the gateway or configuring magpie's `nativeAgents` avoids relying on that first block.
 

@@ -9,7 +9,7 @@ description: Register Streamable HTTP MCP servers, mount tools as searchable Liv
 - **Pre-mount as Live Context** for frequent queries with stable arguments (project status, pending queues, health metrics) so agents do not need upstream URLs, credentials, or tool schemas.
 - **Use dynamic discovery** (`find_mcp_tools` + `invoke_mcp_tool`) for infrequent queries whose arguments vary per question, or for write-capable tools.
 
-For full REST, SDK, and credential-extraction contracts, see [Live Context and MCP API](../../reference/api/live-context-and-mcp.md). For connecting MCP clients to OpenViking itself, see [MCP Clients](../agents/mcp.md).
+For full REST, SDK, and credential-extraction contracts, see [Live Context and MCP API](../reference/api/live-context-and-mcp.md). For connecting MCP clients to OpenViking itself, see [MCP Clients](../agents/mcp.md).
 
 ## Core Model and Security Boundaries
 
@@ -204,7 +204,7 @@ The **Arranger** page in OpenViking Studio shares the same APIs and mount databa
 
 ## Related Documentation
 
-- [Live Context and MCP API](../../reference/api/live-context-and-mcp.md) — full REST endpoints, SDK methods, and credential handling
+- [Live Context and MCP API](../reference/api/live-context-and-mcp.md) — full REST endpoints, SDK methods, and credential handling
 - [MCP Clients](../agents/mcp.md) — connecting external agents to OpenViking's MCP endpoint
-- [Agent Onboarding](../../getting-started/agent-onboarding.md) — letting an agent discover and read live nodes
-- [CLI and Studio](../../getting-started/cli-and-studio.md) — installing `ov` CLI and opening Studio
+- [Agent Onboarding](../getting-started/agent-onboarding.md) — letting an agent discover and read live nodes
+- [CLI and Studio](../getting-started/cli-and-studio.md) — installing `ov` CLI and opening Studio

@@ -13,7 +13,7 @@ A **Rule** is a durable mandatory constraint — an obligation, prohibition, or 
 
 In the current Beta, compilation and recall are **explicitly invoked**. Ordinary session commits do not auto-compile Rules, and OpenViking does not forcibly inject Rules into every message.
 
-For full HTTP/SDK schemas and error codes, see [Rules API](../../reference/api/rules.md). For compiler and cleanup settings, see [Server Configuration](../../reference/config/server.md).
+For full HTTP/SDK schemas and error codes, see [Rules API](../reference/api/rules.md). For compiler and cleanup settings, see [Server Configuration](../reference/config/server.md).
 
 ## How Rules Differ from Other Context Types
 
@@ -177,15 +177,15 @@ Expected verification outcome on the demo:
 
 ## Connecting Agents
 
-- **VikingBot**: Includes the built-in `openviking_rule_search` tool (Beta) on demand once connected to OpenViking (see [VikingBot](../vikingbot.md)).
+- **VikingBot**: Includes the built-in `openviking_rule_search` tool (Beta) on demand once connected to OpenViking (see [VikingBot](../agents/vikingbot.md)).
 - **Other agents**: Combine the HTTP API or Python HTTP SDK with the companion Skills (copy each directory into your agent's Skills folder):
   - [add-rules](https://github.com/volcengine/OpenViking/tree/main/examples/skills/add-rules) — prepare sources, compile, and inspect results.
   - [openviking-rule-search](https://github.com/volcengine/OpenViking/tree/main/examples/skills/openviking-rule-search) — build `task_context`, recall, and check rules.
 
 ## Related Documentation
 
-- [Rules API (Beta)](../../reference/api/rules.md) — HTTP/SDK parameters, responses, and error handling
-- [Server Configuration](../../reference/config/server.md) — `rules.compiler`, Jev, and archive cleanup settings
-- [System and Ops API](../../reference/api/system-and-ops.md) — polling compilation and index tasks
-- [Context Model](../../concepts/context-model.md) — Resources, Memory, and Skills overview
-- [VikingBot](../vikingbot.md) — using `openviking_rule_search` inside VikingBot
+- [Rules API (Beta)](../reference/api/rules.md) — HTTP/SDK parameters, responses, and error handling
+- [Server Configuration](../reference/config/server.md) — `rules.compiler`, Jev, and archive cleanup settings
+- [System and Ops API](../reference/api/system-and-ops.md) — polling compilation and index tasks
+- [Context Model](../concepts/context-model.md) — Resources, Memory, and Skills overview
+- [VikingBot](../agents/vikingbot.md) — using `openviking_rule_search` inside VikingBot

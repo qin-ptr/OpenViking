@@ -8,9 +8,9 @@ This guide covers agent frameworks and standalone extensions that have their own
 
 ## OpenClaw {#openclaw}
 
-> **Alternative:** You can connect OpenClaw through [OpenViking Gateway](../gateway/overview.md) with no plugin installed—turn the plugin off, point the model Base URL at the gateway, and supply a gateway key so the gateway recalls context and saves conversations (requires a provider API key on the upstream; subscription logins cannot use the gateway). See [Connect Clients](../gateway/connect-clients.md).
+> **Alternative:** You can connect OpenClaw through [OpenViking Gateway](gateway/overview.md) with no plugin installed—turn the plugin off, point the model Base URL at the gateway, and supply a gateway key so the gateway recalls context and saves conversations (requires a provider API key on the upstream; subscription logins cannot use the gateway). See [Connect Clients](gateway/connect-clients.md).
 
-Source: [`examples/openclaw-plugin`](https://github.com/volcengine/OpenViking/tree/main/examples/openclaw-plugin). Requires Node.js >= 22, OpenClaw >= 2026.8.1, and a running OpenViking server (see [Self-Hosted Deployment](../../operate/deployment/self-hosted.md)).
+Source: [`examples/openclaw-plugin`](https://github.com/volcengine/OpenViking/tree/main/examples/openclaw-plugin). Requires Node.js >= 22, OpenClaw >= 2026.8.1, and a running OpenViking server (see [Self-Hosted Deployment](../operate/deployment/self-hosted.md)).
 
 ### Install and Verify
 
@@ -60,7 +60,7 @@ OpenClaw runs the **shared OpenViking flow** while keeping OpenClaw's native con
 
 ## Hermes {#hermes}
 
-> **Alternative:** You can also connect Hermes through [OpenViking Gateway](../gateway/overview.md) instead of installing the plugin; see [Connect Clients](../gateway/connect-clients.md).
+> **Alternative:** You can also connect Hermes through [OpenViking Gateway](gateway/overview.md) instead of installing the plugin; see [Connect Clients](gateway/connect-clients.md).
 
 Use OpenViking for persistent context in [Hermes Agent](https://hermes-agent.nousresearch.com/).
 
@@ -78,7 +78,7 @@ During setup:
 
 1. **Context mode**: Choose **Personal Agent** (recalls shared context plus the current sender's context) or **Shared Agent** (shares conversation history per group/thread and recalls all senders under the same OpenViking user; asks for confirmation).
 2. **Connection**:
-   - **OpenViking Managed Service**: choose **Volcengine** or **BytePlus** and enter your API key (see [Cloud Providers](../../operate/deployment/cloud-providers.md); older plugin releases use **OpenViking Service (VolcEngine Cloud)** and **Custom** for BytePlus).
+   - **OpenViking Managed Service**: choose **Volcengine** or **BytePlus** and enter your API key (see [Cloud Providers](../operate/deployment/cloud-providers.md); older plugin releases use **OpenViking Service (VolcEngine Cloud)** and **Custom** for BytePlus).
    - **Custom**: enter your self-hosted URL and credentials, or reuse a saved `ovcli.conf`.
    - **Quick Local**: installs a local OpenViking server and embedding model while reusing your supported Hermes LLM for context extraction. Keeps the server running after Hermes exits and stores `OPENVIKING_QUICK_LOCAL_API_KEY` in the profile's `.env`.
 
@@ -139,7 +139,7 @@ pip install langchain-openviking                 # LangChain adapters
 pip install "langchain-openviking[langgraph]"    # LangGraph middleware support
 ```
 
-> **Migration notice:** Starting with the server release after v0.5.0, the legacy `openviking.integrations.langchain` namespace is removed without a compatibility shim (v0.5.0 still includes it). Install `langchain-openviking` and import from `langchain_openviking`; see [Upgrade & Migration](../../operate/deployment/upgrade.md).
+> **Migration notice:** Starting with the server release after v0.5.0, the legacy `openviking.integrations.langchain` namespace is removed without a compatibility shim (v0.5.0 still includes it). Install `langchain-openviking` and import from `langchain_openviking`; see [Upgrade & Migration](../operate/deployment/upgrade.md).
 
 ### Adapter Chooser
 
