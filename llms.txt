@@ -1,0 +1,134 @@
+# OpenViking
+
+> Open-source context database for AI Agents. OpenViking unifies memory, resources, and skills management for AI Agents through a file system paradigm.
+
+- Source: https://github.com/volcengine/OpenViking?utm_source=docs&utm_medium=referral&utm_campaign=docs
+
+## Quickstart
+
+- [Start — Overview](/OpenViking/en/getting-started/overview)
+- [Start — Quickstart](/OpenViking/en/getting-started/quickstart)
+- [Start — CLI Setup](/OpenViking/en/getting-started/cli)
+- [Start — Web Studio](/OpenViking/en/getting-started/studio)
+
+## Concepts
+
+- [Architecture — Architecture & Storage](/OpenViking/en/concepts/architecture)
+- [Architecture — Reliability & Recovery](/OpenViking/en/concepts/reliability)
+- [Context model — Context Model](/OpenViking/en/concepts/context-model)
+- [Context model — Viking URI](/OpenViking/en/concepts/viking-uri)
+- [Extraction and retrieval — Context Extraction](/OpenViking/en/concepts/extraction)
+- [Extraction and retrieval — Retrieval Mechanism](/OpenViking/en/concepts/retrieval)
+- [Tenancy and security — Multi-Tenant & Access Control](/OpenViking/en/concepts/multi-tenant-and-access)
+- [Tenancy and security — Security & Privacy](/OpenViking/en/concepts/security-and-privacy)
+
+## Features
+
+- [Context types — Resources and Data Organization](/OpenViking/en/features/resources)
+- [Context types — Memory and Sessions](/OpenViking/en/features/memory-and-sessions)
+- [Context types — Skills](/OpenViking/en/features/skills)
+- [Context types — Live Context](/OpenViking/en/features/live-context)
+- [Context types — Rules (Beta)](/OpenViking/en/features/rules)
+- [Filesystem and data — Filesystem](/OpenViking/en/features/filesystem)
+- [Filesystem and data — Snapshots and Version Management](/OpenViking/en/features/snapshots)
+- [Filesystem and data — OVPack Import and Export](/OpenViking/en/features/ovpack)
+- [Retrieval — Semantic Retrieval and Filtering](/OpenViking/en/features/retrieval)
+- [Retrieval — Keyword, Regex, and Path Search](/OpenViking/en/features/keyword-and-pattern-search)
+- [Retrieval — Context Assembly and Recall Tuning](/OpenViking/en/features/context-assembly)
+- [Context compilation — Context Compilation](/OpenViking/en/features/context-compilation)
+- [Context compilation — Compile Workflows](/OpenViking/en/features/compile-workflows)
+- [Context compilation — Team Experience Compilation](/OpenViking/en/features/team-experiences)
+- [Context compilation — Memory Consolidation](/OpenViking/en/features/memory-consolidation)
+- [Tenancy, access, and privacy — Tenants, Users, and Peer Isolation](/OpenViking/en/features/tenancy-and-peers)
+- [Tenancy, access, and privacy — Access Control and Knowledge Sharing](/OpenViking/en/features/access-control)
+- [Tenancy, access, and privacy — Privacy Masking and Secrets](/OpenViking/en/features/privacy)
+- [Templates — Prompt and Schema Customization](/OpenViking/en/features/prompts)
+
+## Agents
+
+- [Agent integrations — Choose an Agent Integration](/OpenViking/en/agents/overview)
+- [Agent integrations — Agent Onboarding](/OpenViking/en/agents/onboarding)
+- [Agent integrations — OpenViking Desktop](/OpenViking/en/agents/openviking-desktop)
+- [Agent integrations — MCP Integration](/OpenViking/en/agents/mcp)
+- [Agent integrations — Local Agent Log Ingestion](/OpenViking/en/agents/log-ingestion)
+- [Agent integrations — Plugin Architecture & Development](/OpenViking/en/agents/plugin-development)
+- [Coding tools — Claude Code](/OpenViking/en/agents/claude-code)
+- [Coding tools — Codex](/OpenViking/en/agents/codex)
+- [Coding tools — Cursor](/OpenViking/en/agents/cursor)
+- [Coding tools — TRAE](/OpenViking/en/agents/trae)
+- [Coding tools — CodeBuddy Code](/OpenViking/en/agents/codebuddy)
+- [Coding tools — Qoder CLI](/OpenViking/en/agents/qoder)
+- [Coding tools — GitHub Copilot](/OpenViking/en/agents/copilot)
+- [Coding tools — ZCode](/OpenViking/en/agents/zcode)
+- [Coding tools — Kimi Code](/OpenViking/en/agents/kimicode)
+- [Coding tools — Antigravity](/OpenViking/en/agents/antigravity)
+- [Coding tools — OpenCode](/OpenViking/en/agents/opencode)
+- [Coding tools — DeepSeek Harness](/OpenViking/en/agents/dsh)
+- [Agents and frameworks — OpenClaw](/OpenViking/en/agents/openclaw)
+- [Agents and frameworks — Hermes](/OpenViking/en/agents/hermes)
+- [Agents and frameworks — pi](/OpenViking/en/agents/pi)
+- [Agents and frameworks — LangChain / LangGraph](/OpenViking/en/agents/langchain-langgraph)
+- [Agents and frameworks — Community Plugins](/OpenViking/en/agents/community-plugins)
+- [OpenViking Gateway — OpenViking Gateway](/OpenViking/en/agents/gateway/overview)
+- [OpenViking Gateway — Connect clients & built-in tools](/OpenViking/en/agents/gateway/connect-clients)
+- [OpenViking Gateway — Manage OpenViking Gateway in Studio](/OpenViking/en/agents/gateway/studio-management)
+- [OpenViking Gateway — OpenViking Gateway operations & troubleshooting](/OpenViking/en/agents/gateway/operations)
+- [VikingBot — VikingBot](/OpenViking/en/agents/vikingbot)
+
+## SuperAgent
+
+- [SuperAgent — OpenViking SuperAgent](/OpenViking/en/superagent/overview)
+- [SuperAgent — Install and set up](/OpenViking/en/superagent/install)
+- [SuperAgent — Chat channels](/OpenViking/en/superagent/channels)
+- [SuperAgent — Group chats and boundaries](/OpenViking/en/superagent/groups-and-boundaries)
+- [SuperAgent — Memory](/OpenViking/en/superagent/memory)
+- [SuperAgent — Timers, meeting notes and email](/OpenViking/en/superagent/timers-meetings-email)
+- [SuperAgent — Operations](/OpenViking/en/superagent/operations)
+- [Design and implementation — Comparison with DeepSeek Super-agent Prototype](/OpenViking/en/superagent/deepseek-comparison)
+- [Design and implementation — Memory and Context Continuity](/OpenViking/en/superagent/memory-continuity)
+- [Design and implementation — Freshness Fence and Per-Message Decisions](/OpenViking/en/superagent/freshness-and-decisions)
+- [Design and implementation — Router and Worker Scheduling Architecture](/OpenViking/en/superagent/router-and-workers)
+- [Design and implementation — Group Message Gating](/OpenViking/en/superagent/message-gating)
+- [Design and implementation — Prompt Layers and Prefix Caching](/OpenViking/en/superagent/prompts-and-cache)
+
+## Operate
+
+- [Deployment and upgrades — Self-Hosted Deployment](/OpenViking/en/operate/deployment/self-hosted)
+- [Deployment and upgrades — Enterprise Private Deployment](/OpenViking/en/operate/deployment/private-deployment)
+- [Deployment and upgrades — Cloud Providers](/OpenViking/en/operate/deployment/cloud-providers)
+- [Deployment and upgrades — Upgrade and Migration Guide](/OpenViking/en/operate/deployment/upgrade)
+- [Security and authentication — Authentication Setup](/OpenViking/en/operate/security/authentication)
+- [Security and authentication — OAuth 2.1 for MCP Clients](/OpenViking/en/operate/security/oauth)
+- [Security and authentication — Encryption and Public Access](/OpenViking/en/operate/security/encryption-and-proxy)
+- [Storage and backup — Vector Backends](/OpenViking/en/operate/storage/vector-backends)
+- [Storage and backup — Storage, Cache, and Queue](/OpenViking/en/operate/storage/storage-and-cache)
+- [Storage and backup — Backup and Restore Runbook (OVPack)](/OpenViking/en/operate/storage/backup-and-restore)
+- [Observability and FAQ — Monitoring and Diagnostics](/OpenViking/en/operate/observability/monitoring)
+- [Observability and FAQ — Frequently Asked Questions](/OpenViking/en/operate/observability/faq)
+
+## Reference
+
+- [Configuration — Server Configuration (`ov.conf`)](/OpenViking/en/reference/config/server)
+- [Configuration — Client Configuration (`ovcli.conf`)](/OpenViking/en/reference/config/client)
+- [Configuration — OpenViking Gateway Configuration](/OpenViking/en/reference/config/gateway)
+- [CLI reference — `ov` CLI Reference](/OpenViking/en/reference/cli/ov)
+- [CLI reference — `openviking-server` CLI Reference](/OpenViking/en/reference/cli/openviking-server)
+- [CLI reference — CLI Configuration and Profiles](/OpenViking/en/reference/cli/cli-config)
+- [HTTP API and SDKs — HTTP API & SDK Conventions](/OpenViking/en/reference/api/overview)
+- [HTTP API and SDKs — Resources & Watches API](/OpenViking/en/reference/api/resources)
+- [HTTP API and SDKs — Content API](/OpenViking/en/reference/api/content)
+- [HTTP API and SDKs — Filesystem & WebDAV API](/OpenViking/en/reference/api/filesystem)
+- [HTTP API and SDKs — Retrieval API](/OpenViking/en/reference/api/retrieval)
+- [HTTP API and SDKs — Sessions API](/OpenViking/en/reference/api/sessions)
+- [HTTP API and SDKs — Memory & Agent Evolution API](/OpenViking/en/reference/api/memory)
+- [HTTP API and SDKs — Skills API](/OpenViking/en/reference/api/skills)
+- [HTTP API and SDKs — MCP & Live Context API](/OpenViking/en/reference/api/live-context-and-mcp)
+- [HTTP API and SDKs — Rules API (Beta)](/OpenViking/en/reference/api/rules)
+- [HTTP API and SDKs — Snapshots API](/OpenViking/en/reference/api/snapshots)
+- [HTTP API and SDKs — OVPack & Assets API](/OpenViking/en/reference/api/ovpack)
+- [HTTP API and SDKs — Admin API](/OpenViking/en/reference/api/admin)
+- [HTTP API and SDKs — ACL API](/OpenViking/en/reference/api/acl)
+- [HTTP API and SDKs — Privacy Configs API](/OpenViking/en/reference/api/privacy)
+- [HTTP API and SDKs — System, Tasks & Observability API](/OpenViking/en/reference/api/system-and-ops)
+- [HTTP API and SDKs — OpenViking Gateway Management API](/OpenViking/en/reference/api/gateway)
+- [HTTP API and SDKs — Agent Runtime & VikingBot API](/OpenViking/en/reference/api/agents-and-bot)
